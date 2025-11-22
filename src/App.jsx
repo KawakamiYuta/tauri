@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import WorkTimer from "./WorkTimer";
+import WorkSummary from "./WorkSummary";
 import "./App.css";
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
 
     return (
       <main className="container">
+        <WorkSummary projects={projects} />
         <h2>プロジェクト管理</h2>
         <div style={{ marginBottom: '1rem' }}>
           <input
