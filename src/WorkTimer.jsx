@@ -6,6 +6,9 @@ export default function WorkTimer({ project }) {
   const [endTime, setEndTime] = useState(null);
   const [workRecords, setWorkRecords] = useState([]);
 
+  // 合計作業時間（秒）
+  const totalSeconds = workRecords.reduce((sum, r) => sum + ((r.end - r.start) / 1000), 0);
+
   useEffect(() => {
     if (!project) return;
     (async () => {
@@ -34,6 +37,9 @@ export default function WorkTimer({ project }) {
   return (
     <div style={{ marginBottom: '2rem', padding: '1rem', border: '1px solid #ccc', borderRadius: '8px' }}>
       <h3>作業時間計測</h3>
+      <div style={{ marginBottom: '1rem', fontWeight: 'bold', color: '#1976d2' }}>
+        合計作業時間: {totalSeconds.toFixed(0)} 秒（{(totalSeconds / 60).toFixed(1)} 分）
+      </div>
       <button onClick={handleStart} disabled={!!startTime && !endTime}>
         開始
       </button>
