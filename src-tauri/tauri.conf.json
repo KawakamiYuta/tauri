@@ -15,6 +15,17 @@
         "title": "tauri-app",
         "width": 800,
         "height": 600
+      },
+      {
+        "label": "widget",
+        "title": "Widget",
+        "width": 200,
+        "height": 200,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "transparent": true,
+        "resizable": false,
+        "visible": false
       }
     ],
     "security": {

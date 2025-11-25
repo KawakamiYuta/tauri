@@ -25,60 +25,106 @@ export default function WorkSummary({ projects }) {
     })();
   }, [projects]);
 
-  return (
-    <div style={{ marginBottom: '2rem', padding: '1rem', border: '1px solid #1976d2', borderRadius: '8px', background: '#f4faff' }}>
-      <h3>全プロジェクト作業時間集計</h3>
-      <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '2rem' }}>
-        <thead>
-          <tr style={{ background: '#e3f2fd' }}>
-            <th style={{ textAlign: 'left', padding: '0.5rem' }}>プロジェクト</th>
-            <th style={{ textAlign: 'right', padding: '0.5rem' }}>合計（秒）</th>
-            <th style={{ textAlign: 'right', padding: '0.5rem' }}>合計（分）</th>
-          </tr>
-        </thead>
-        <tbody>
-          {summary.length === 0 && (
-            <tr><td colSpan={3} style={{ textAlign: 'center', padding: '1rem' }}>プロジェクトなし</td></tr>
-          )}
-          {summary.map(({ project, totalSeconds }) => (
-            <tr key={project}>
-              <td style={{ padding: '0.5rem' }}>{project}</td>
-              <td style={{ textAlign: 'right', padding: '0.5rem' }}>{totalSeconds.toFixed(0)}</td>
-              <td style={{ textAlign: 'right', padding: '0.5rem' }}>{(totalSeconds / 60).toFixed(1)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+return (
+  <div
+    style={{
+      marginBottom: "2rem",
+      padding: "1rem",
+      border: "1px solid #64b5f6",
+      borderRadius: "8px",
+      background: "#1e1e1e",
+      color: "#e0e0e0",
+    }}
+  >
+    <h3 style={{ color: "#ffffff" }}>全プロジェクト作業時間集計</h3>
 
-      {/* 日別集計テーブル */}
-      <h4>作業日ごとの集計</h4>
-      {dailySummary.length === 0 && <div>プロジェクトなし</div>}
-      {dailySummary.map(({ project, daily }) => (
-        <div key={project} style={{ marginBottom: '1.5rem' }}>
-          <div style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>{project}</div>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '0.5rem' }}>
-            <thead>
-              <tr style={{ background: '#e3f2fd' }}>
-                <th style={{ textAlign: 'left', padding: '0.5rem' }}>日付</th>
-                <th style={{ textAlign: 'right', padding: '0.5rem' }}>合計（秒）</th>
-                <th style={{ textAlign: 'right', padding: '0.5rem' }}>合計（分）</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.keys(daily).length === 0 && (
-                <tr><td colSpan={3} style={{ textAlign: 'center', padding: '1rem' }}>記録なし</td></tr>
-              )}
-              {Object.entries(daily).map(([date, sec]) => (
-                <tr key={date}>
-                  <td style={{ padding: '0.5rem' }}>{date}</td>
-                  <td style={{ textAlign: 'right', padding: '0.5rem' }}>{sec.toFixed(0)}</td>
-                  <td style={{ textAlign: 'right', padding: '0.5rem' }}>{(sec / 60).toFixed(1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <table
+      style={{
+        width: "100%",
+        borderCollapse: "collapse",
+        marginBottom: "2rem",
+        color: "#e0e0e0",
+      }}
+    >
+      <thead>
+        <tr style={{ background: "#263238" }}>
+          <th style={{ textAlign: "left", padding: "0.5rem" }}>プロジェクト</th>
+          <th style={{ textAlign: "right", padding: "0.5rem" }}>合計（秒）</th>
+          <th style={{ textAlign: "right", padding: "0.5rem" }}>合計（分）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {summary.length === 0 && (
+          <tr>
+            <td colSpan={3} style={{ textAlign: "center", padding: "1rem", color: "#aaaaaa" }}>
+              プロジェクトなし
+            </td>
+          </tr>
+        )}
+
+        {summary.map(({ project, totalSeconds }) => (
+          <tr key={project} style={{ background: "#1b1b1b" }}>
+            <td style={{ padding: "0.5rem" }}>{project}</td>
+            <td style={{ textAlign: "right", padding: "0.5rem" }}>
+              {totalSeconds.toFixed(0)}
+            </td>
+            <td style={{ textAlign: "right", padding: "0.5rem" }}>
+              {(totalSeconds / 60).toFixed(1)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    {/* 日別集計テーブル */}
+    <h4 style={{ color: "#ffffff" }}>作業日ごとの集計</h4>
+    {dailySummary.length === 0 && <div style={{ color: "#aaaaaa" }}>プロジェクトなし</div>}
+
+    {dailySummary.map(({ project, daily }) => (
+      <div key={project} style={{ marginBottom: "1.5rem" }}>
+        <div style={{ fontWeight: "bold", marginBottom: "0.5rem", color: "#ffffff" }}>
+          {project}
         </div>
-      ))}
-    </div>
-  );
+
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            marginBottom: "0.5rem",
+            color: "#e0e0e0",
+          }}
+        >
+          <thead>
+            <tr style={{ background: "#263238" }}>
+              <th style={{ textAlign: "left", padding: "0.5rem" }}>日付</th>
+              <th style={{ textAlign: "right", padding: "0.5rem" }}>合計（秒）</th>
+              <th style={{ textAlign: "right", padding: "0.5rem" }}>合計（分）</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {Object.keys(daily).length === 0 && (
+              <tr>
+                <td colSpan={3} style={{ textAlign: "center", padding: "1rem", color: "#aaaaaa" }}>
+                  記録なし
+                </td>
+              </tr>
+            )}
+
+            {Object.entries(daily).map(([date, sec]) => (
+              <tr key={date} style={{ background: "#1b1b1b" }}>
+                <td style={{ padding: "0.5rem" }}>{date}</td>
+                <td style={{ textAlign: "right", padding: "0.5rem" }}>{sec.toFixed(0)}</td>
+                <td style={{ textAlign: "right", padding: "0.5rem" }}>
+                  {(sec / 60).toFixed(1)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+);
+
 }

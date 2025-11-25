@@ -22,27 +22,85 @@ export default function TodoManager({ project }) {
   };
 
   return (
-    <div style={{ marginBottom: '2rem', padding: '1rem', border: '1px solid #bbb', borderRadius: '8px', background: '#f9f9f9' }}>
-      <h3>ToDo管理</h3>
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
+    <div
+      style={{
+        marginBottom: "2rem",
+        padding: "1rem",
+        border: "1px solid #555",
+        borderRadius: "8px",
+        background: "#1e1e1e",
+        color: "#e0e0e0",
+      }}
+    >
+      <h3 style={{ color: "#ffffff" }}>ToDo管理</h3>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "1rem",
+          alignItems: "center",
+          marginBottom: "1rem",
+        }}
+      >
         <input
           type="text"
           value={todoInput}
-          onChange={e => setTodoInput(e.target.value)}
+          onChange={(e) => setTodoInput(e.target.value)}
           placeholder="新しいToDoを入力"
-          style={{ fontSize: '1rem', padding: '0.5rem', width: '220px' }}
+          style={{
+            fontSize: "1rem",
+            padding: "0.5rem",
+            width: "220px",
+            background: "#2a2a2a",
+            color: "#fff",
+            border: "1px solid #666",
+            borderRadius: "6px",
+          }}
         />
-        <button onClick={handleAddTodo}>追加</button>
+
+        <button
+          onClick={handleAddTodo}
+          style={{
+            padding: "0.5rem 1rem",
+            background: "#333",
+            color: "#fff",
+            border: "1px solid #666",
+            borderRadius: "6px",
+            cursor: "pointer",
+          }}
+          onMouseOver={(e) => (e.target.style.background = "#444")}
+          onMouseOut={(e) => (e.target.style.background = "#333")}
+        >
+          追加
+        </button>
       </div>
-      <ul style={{ paddingLeft: '1rem' }}>
-        {todos.length === 0 && <li>ToDoはありません</li>}
+
+      <ul style={{ paddingLeft: "1rem", color: "#e0e0e0" }}>
+        {todos.length === 0 && <li style={{ color: "#999" }}>ToDoはありません</li>}
+
         {todos.map((todo, idx) => (
-          <li key={idx} style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <li
+            key={idx}
+            style={{
+              marginBottom: "0.5rem",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+            }}
+          >
             <input type="checkbox" checked={todo.done} readOnly />
-            <span style={{ textDecoration: todo.done ? 'line-through' : 'none' }}>{todo.title}</span>
+            <span
+              style={{
+                textDecoration: todo.done ? "line-through" : "none",
+                color: todo.done ? "#888" : "#fff",
+              }}
+            >
+              {todo.title}
+            </span>
           </li>
         ))}
       </ul>
     </div>
   );
+
 }
